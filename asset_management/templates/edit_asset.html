@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Asset</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #8360c3, #2ebf91);
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            width: 400px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2ebf91;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #249e78;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #2ebf91;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Edit Asset</h2>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="asset_name"
+            value="{{ asset.asset_name }}"
+            required
+        >
+
+        <select name="category" required>
+            <option value="{{ asset.category }}" selected>
+                {{ asset.category }}
+            </option>
+            <option>Electronics</option>
+            <option>Furniture</option>
+            <option>IT Equipment</option>
+            <option>Office Supplies</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit">Update Asset</button>
+    </form>
+
+    <div class="back">
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

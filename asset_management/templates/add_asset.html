@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Asset</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            width: 400px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background: #ff5e62;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e14b50;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #ff5e62;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Add New Asset</h2>
+
+    <form method="POST">
+        <input type="text" name="asset_name" placeholder="Asset Name" required>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Electronics</option>
+            <option>Furniture</option>
+            <option>IT Equipment</option>
+            <option>Office Supplies</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit">Add Asset</button>
+    </form>
+
+    <div class="back">
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

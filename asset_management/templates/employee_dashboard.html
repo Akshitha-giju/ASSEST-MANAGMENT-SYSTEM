@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Dashboard</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .wrapper {
+            width: 90%;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logout {
+            text-decoration: none;
+            background: crimson;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .status {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="navbar">
+        <h2>Welcome {{ employee }} 👋</h2>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+
+    {% if assets %}
+    <div class="cards">
+        {% for asset in assets %}
+        <div class="card">
+            <h3>{{ asset.asset_name }}</h3>
+            <p><b>Category:</b> {{ asset.category }}</p>
+            <p><b>Issued On:</b> {{ asset.issue_date }}</p>
+            <p class="status">Status: {{ asset.status }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <h3 style="color:white;">No assets assigned to you.</h3>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Asset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="assign-page">
+
+<div class="dashboard-wrapper">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Assign Asset</h2>
+        <a href="{{ url_for('admin_dashboard') }}" class="logout-btn">⬅ Back</a>
+    </div>
+
+    <!-- ASSIGN FORM -->
+    <div class="assign-form">
+        <h3>Assign Asset to Employee</h3>
+
+        <form method="POST">
+
+            <label><strong>Select Asset</strong></label><br><br>
+            <select name="asset_id" required>
+                <option value="">-- Choose Asset --</option>
+                {% for asset in assets %}
+                    <option value="{{ asset.asset_id }}">
+                        {{ asset.asset_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label><strong>Select Employee</strong></label><br><br>
+            <select name="user_id" required>
+                <option value="">-- Choose Employee --</option>
+                {% for emp in employees %}
+                    <option value="{{ emp.user_id }}">
+                        {{ emp.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <button type="submit">Assign Asset</button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assigned Assets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="navbar">
+        <h2>Assigned Assets</h2>
+        <a href="{{ url_for('admin_dashboard') }}" class="logout-btn">Back</a>
+    </div>
+
+    <div class="assign-form">
+
+        <table width="100%">
+            <tr>
+                <th>Asset</th>
+                <th>Category</th>
+                <th>Assigned To</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for r in records %}
+            <tr>
+                <td>{{ r.asset_name }}</td>
+                <td>{{ r.category }}</td>
+                <td>{{ r.employee_name }}</td>
+                <td>{{ r.issue_date }}</td>
+                <td>{{ r.return_date or 'Not Returned' }}</td>
+                <td>
+                    {% if r.return_date is none %}
+                    <a href="{{ url_for('return_assigned_asset', assign_id=r.assign_id) }}"
+                       class="return-btn">Return</a>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

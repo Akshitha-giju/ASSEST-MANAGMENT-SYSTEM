@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .dashboard-wrapper {
+            width: 95%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            background: crimson;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        .summary-cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .charts-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .asset-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .status-available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-assigned {
+            color: red;
+            font-weight: bold;
+        }
+
+        .return-btn {
+            text-decoration: none;
+            background: orange;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2 style="color: black;">Welcome Admin 👑</h2>
+        <a href="{{ url_for('add_asset') }}" class="logout-btn" style="background:#667eea;">
+           + Add Asset</a>
+        <a href="{{ url_for('view_assigned_assets') }}" class="logout-btn" style="background:#667eea;">View Assigned Assets</a>
+        <a href="{{ url_for('assign_asset_page') }}"class="logout-btn" style="background:#667eea;">Assign Asset</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-cards">
+        <div class="card">
+            <h3>Total Assets</h3>
+            <h1>{{ total_assets }}</h1>
+        </div>
+        <div class="card">
+            <h3>Assigned</h3>
+            <h1>{{ assigned_assets }}</h1>
+        </div>
+        <div class="card">
+            <h3>Available</h3>
+            <h1>{{ available_assets }}</h1>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-container"
+         data-assigned="{{ assigned_assets }}"
+         data-available="{{ available_assets }}"
+         data-categories='{{ categories | tojson }}'>
+
+        <div class="chart-card">
+            <h3>Asset Status</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Assets by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- ASSET LIST -->
+    <div class="cards-container">
+        {% for asset in assets %}
+        <div class="asset-card">
+            <h3>{{ asset.asset_name }}</h3>
+            <p><b>Category:</b> {{ asset.category }}</p>
+            <p>
+                <b>Status:</b>
+                {% if asset.status == 'Available' %}
+                    <span class="status-available">Available</span>
+                {% else %}
+                    <span class="status-assigned">Assigned to {{ asset.assigned_to }}</span>
+                {% endif %}
+            </p>
+            <a href="{{ url_for('edit_asset', asset_id=asset.asset_id) }}"
+                   style="
+                   display:inline-block;
+                   margin-top:10px;
+                   background:#8360c3;
+                   color:white;
+                   padding:6px 12px;
+                   border-radius:6px;
+                   text-decoration:none;
+                 ">
+                   Edit
+            </a>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartsDiv = document.querySelector('.charts-container');
+
+    const assigned = Number(chartsDiv.dataset.assigned);
+    const available = Number(chartsDiv.dataset.available);
+    const categories = JSON.parse(chartsDiv.dataset.categories);
+
+    // PIE CHART
+    new Chart(document.getElementById('statusChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Assigned', 'Available'],
+            datasets: [{
+                data: [assigned, available],
+                backgroundColor: ['#ff4d4d', '#28a745']
+            }]
+        }
+    });
+
+    // BAR CHART
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(categories),
+            datasets: [{
+                data: Object.values(categories),
+                backgroundColor: '#667eea'
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+
+</body>
+</html>
